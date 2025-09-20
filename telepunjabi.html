@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ਟੈਲੀਕੰਸਲਟੇਸ਼ਨ</title>
+
+  <!-- Intro.js CSS -->
+  <link href="https://unpkg.com/intro.js/minified/introjs.min.css" rel="stylesheet">
+
+  <style>
+    body { margin:0; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#f0f8ff; }
+    header { background:#0288d1; color:white; text-align:center; padding:15px; }
+    header h1{ margin:0; font-size:1.4em; }
+    main{ max-width:900px; margin:30px auto; padding:0 20px; }
+    .doctor-list{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .doctor-card{ background:white; border-radius:12px; text-align:center; padding:20px; box-shadow:0 4px 12px rgba(0,0,0,0.1); cursor:pointer; transition:0.2s; }
+    .doctor-card:hover{ transform:translateY(-5px); box-shadow:0 6px 15px rgba(0,0,0,0.15); }
+    .doctor-card img{ width:80px; height:80px; object-fit:contain; margin-bottom:10px; }
+    #doctorProfile{ display:none; background:white; padding:20px; border-radius:12px; margin-top:30px; box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+    label{ display:block; margin:10px 0 5px; font-weight:600;}
+    input[type="time"], input[type="date"]{ width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; font-size:14px;}
+    button{ margin-top:15px; width:100%; padding:12px; background:#43a047; color:white; border:none; border-radius:8px; cursor:pointer; font-size:16px;}
+    button:hover{ background:#2e7d32;}
+    footer{ background:#0288d1; color:white; text-align:center; padding:12px; margin-top:30px; }
+    @media(max-width:800px){ .doctor-list{ grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:500px){ .doctor-list{ grid-template-columns:1fr; } }
+    html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f8ff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1; /* takes remaining space so footer stays at bottom */
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+footer {
+  background: #0288d1;
+  color: white;
+  text-align: center;
+  padding: 12px;
+  font-size: 0.9em;
+  margin-top: auto; /* ensures sticky at bottom */
+}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ਟੈਲੀਕੰਸਲਟੇਸ਼ਨ ਬੁੱਕ ਕਰੋ</h1>
+</header>
+
+<main>
+<div class="doctor-list" data-intro="ਇਹ ਡਾਕਟਰਾਂ ਦੀ ਸੂਚੀ ਹੈ। ਕਿਸੇ ਵੀ ਡਾਕਟਰ 'ਤੇ ਕਲਿੱਕ ਕਰੋ।" data-step="1">
+  <div class="doctor-card" onclick="showProfile('dr_singh')" data-intro="ਡਾਕਟਰ ਸਿੰਘ ਦੇ ਪ੍ਰੋਫਾਈਲ ਵੇਖਣ ਲਈ ਕਲਿੱਕ ਕਰੋ।" data-step="2">
+    <img src="#" alt="Dr Singh">
+    <h3>ਡਾ. ਸਿੰਘ</h3>
+    <p>ਕਾਰਡੀਓਲੋਜਿਸਟ</p>
+    <p>ਕੰਮ ਦਾ ਸਮਾਂ: 09:00-17:00</p>
+    <button>ਪ੍ਰੋਫਾਈਲ ਵੇਖੋ / ਬੁੱਕ ਕਰੋ</button>
+  </div>
+  <div class="doctor-card" onclick="showProfile('dr_kaur')" data-intro="ਡਾਕਟਰ ਕੌਰ ਦੇ ਪ੍ਰੋਫਾਈਲ ਵੇਖਣ ਲਈ ਕਲਿੱਕ ਕਰੋ।" data-step="3">
+    <img src="#" alt="Dr Kaur">
+    <h3>ਡਾ. ਕੌਰ</h3>
+    <p>ਪੇਡੀਅਟ੍ਰਿਸ਼ਨ</p>
+    <p>ਕੰਮ ਦਾ ਸਮਾਂ: 10:00-16:00</p>
+    <button>ਪ੍ਰੋਫਾਈਲ ਵੇਖੋ / ਬੁੱਕ ਕਰੋ</button>
+  </div>
+  <div class="doctor-card" onclick="showProfile('dr_sharma')" data-intro="ਡਾਕਟਰ ਸ਼ਰਮਾ ਦੇ ਪ੍ਰੋਫਾਈਲ ਵੇਖਣ ਲਈ ਕਲਿੱਕ ਕਰੋ।" data-step="4">
+    <img src="#" alt="Dr Sharma">
+    <h3>ਡਾ. ਸ਼ਰਮਾ</h3>
+    <p>ਜਨਰਲ ਫਿਜ਼ੀਸ਼ਨ</p>
+    <p>ਕੰਮ ਦਾ ਸਮਾਂ: 11:00-18:00</p>
+    <button>ਪ੍ਰੋਫਾਈਲ ਵੇਖੋ / ਬੁੱਕ ਕਰੋ</button>
+  </div>
+
+  <!-- New doctors -->
+  <div class="doctor-card" onclick="showProfile('dr_gupta')" data-intro="ਡਾਕਟਰ ਗੁਪਤਾ ਦੇ ਪ੍ਰੋਫਾਈਲ ਵੇਖਣ ਲਈ ਕਲਿੱਕ ਕਰੋ।" data-step="5">
+    <img src="#" alt="Dr Gupta">
+    <h3>ਡਾ. ਗੁਪਤਾ</h3>
+    <p>ਨੇਫਰੋਲੋਜਿਸਟ</p>
+    <p>ਕੰਮ ਦਾ ਸਮਾਂ: 08:00-14:00</p>
+    <button>ਪ੍ਰੋਫਾਈਲ ਵੇਖੋ / ਬੁੱਕ ਕਰੋ</button>
+  </div>
+  <div class="doctor-card" onclick="showProfile('dr_verma')" data-intro="ਡਾਕਟਰ ਵਰਮਾ ਦੇ ਪ੍ਰੋਫਾਈਲ ਵੇਖਣ ਲਈ ਕਲਿੱਕ ਕਰੋ।" data-step="6">
+    <img src="#" alt="Dr Verma">
+    <h3>ਡਾ. ਵਰਮਾ</h3>
+    <p>ਡਰਮਾ ਟੋਲੋਜਿਸਟ</p>
+    <p>ਕੰਮ ਦਾ ਸਮਾਂ: 09:00-15:00</p>
+    <button>ਪ੍ਰੋਫਾਈਲ ਵੇਖੋ / ਬੁੱਕ ਕਰੋ</button>
+  </div>
+  <div class="doctor-card" onclick="showProfile('dr_mehra')" data-intro="ਡਾਕਟਰ ਮੇਹਰਾ ਦੇ ਪ੍ਰੋਫਾਈਲ ਵੇਖਣ ਲਈ ਕਲਿੱਕ ਕਰੋ।" data-step="7">
+    <img src="#" alt="Dr Mehra">
+    <h3>ਡਾ. ਮੇਹਰਾ</h3>
+    <p>ਸਾਈਕਾਇਟ੍ਰਿਸਟ</p>
+    <p>ਕੰਮ ਦਾ ਸਮਾਂ: 12:00-18:00</p>
+    <button>ਪ੍ਰੋਫਾਈਲ ਵੇਖੋ / ਬੁੱਕ ਕਰੋ</button>
+  </div>
+</div>
+
+
+  <div id="doctorProfile" data-intro="ਇੱਥੇ ਡਾਕਟਰ ਦੀ ਜਾਣਕਾਰੀ ਵੇਖੋ ਅਤੇ ਸਮਾਂ ਚੁਣੋ।" data-step="5">
+    <h3 id="profileName"></h3>
+    <p id="profileSpecialization"></p>
+    <p id="profileHours"></p>
+
+    <label for="date">ਮਿਤੀ ਚੁਣੋ</label>
+    <input type="date" id="slotDate" required>
+
+    <label for="slot">ਸਮਾਂ ਚੁਣੋ</label>
+    <input type="time" id="slotTime" required>
+
+    <button onclick="bookSlot()">ਕੰਸਲਟੇਸ਼ਨ ਬੁੱਕ ਕਰੋ</button>
+  </div>
+</main>
+
+<footer>
+  © 2025 ਰੂਰਲ ਹੈਲਥ ਕਨੈਕਟ | ਮਰੀਜ਼ ਪੋਰਟਲ
+</footer>
+
+<!-- Intro.js -->
+<script src="https://unpkg.com/intro.js/minified/intro.min.js"></script>
+
+<script>
+const doctors = {
+  dr_singh: { name: "ਡਾ. ਸਿੰਘ", spec: "ਕਾਰਡੀਓਲੋਜਿਸਟ", hours: "09:00-17:00", unavailable: { "2025-09-20": ["09:00","14:00"], "2025-09-21": ["10:00"] } },
+  dr_kaur: { name: "ਡਾ. ਕੌਰ", spec: "ਪੇਡੀਅਟ੍ਰਿਸ਼ਨ", hours: "10:00-16:00", unavailable: { "2025-09-20": ["10:00"], "2025-09-21": ["15:00"] } },
+  dr_sharma: { name: "ਡਾ. ਸ਼ਰਮਾ", spec: "ਜਨਰਲ ਫਿਜ਼ੀਸ਼ਨ", hours: "11:00-18:00", unavailable: { "2025-09-20": ["11:00"], "2025-09-21": ["16:00"] } },
+  dr_gupta: { name: "ਡਾ. ਗੁਪਤਾ", spec: "ਨੇਫਰੋਲੋਜਿਸਟ", hours: "08:00-14:00", unavailable: { "2025-09-20": ["08:00"], "2025-09-21": ["12:00"] } },
+  dr_verma: { name: "ਡਾ. ਵਰਮਾ", spec: "ਡਰਮਾ ਟੋਲੋਜਿਸਟ", hours: "09:00-15:00", unavailable: { "2025-09-20": ["09:00"], "2025-09-21": ["14:00"] } },
+  dr_mehra: { name: "ਡਾ. ਮੇਹਰਾ", spec: "ਸਾਈਕਾਇਟ੍ਰਿਸਟ", hours: "12:00-18:00", unavailable: { "2025-09-20": ["12:00"], "2025-09-21": ["16:00"] } }
+};
+
+
+let selectedDoctor = "";
+
+function showProfile(id){
+  selectedDoctor = id;
+  const profile = document.getElementById("doctorProfile");
+  profile.style.display = "block";
+  document.getElementById("profileName").innerText = doctors[id].name;
+  document.getElementById("profileSpecialization").innerText = doctors[id].spec;
+  document.getElementById("profileHours").innerText = "ਕੰਮ ਦਾ ਸਮਾਂ: " + doctors[id].hours;
+  profile.scrollIntoView({ behavior: "smooth" });
+}
+
+function bookSlot(){
+  const date = document.getElementById("slotDate").value;
+  const time = document.getElementById("slotTime").value;
+  if(!date || !time) return alert("ਕਿਰਪਾ ਕਰਕੇ ਮਿਤੀ ਅਤੇ ਸਮਾਂ ਦੋਹਾਂ ਚੁਣੋ");
+
+  const unavailableTimes = doctors[selectedDoctor].unavailable[date] || [];
+  if(unavailableTimes.includes(time)){
+    alert(`ਮਾਫ਼ ਕਰਨਾ, ${doctors[selectedDoctor].name} ${date} ਨੂੰ ${time} 'ਤੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ`);
+  } else {
+    alert(`${doctors[selectedDoctor].name} ਨਾਲ ਬੁਕਿੰਗ ਪੁਸ਼ਟੀ ਹੋ ਗਈ ਹੈ ${date} ਨੂੰ ${time} ਤੇ!`);
+    document.getElementById("slotDate").value = "";
+    document.getElementById("slotTime").value = "";
+  }
+}
+
+// Start Intro.js tour
+window.onload = () => {
+  introJs().setOptions({
+    nextLabel: 'ਅੱਗੇ',
+    prevLabel: 'ਪਿਛਲੇ',
+    doneLabel: 'ਮੁਕੰਮਲ',
+    skipLabel: 'ਛੱਡੋ'
+  }).start();
+};
+</script>
+
+</body>
+</html>

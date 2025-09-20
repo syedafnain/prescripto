@@ -1,0 +1,316 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healthcare Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #1E88E5, #43A047);
+      padding: 20px;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 420px;
+    }
+    h2 { text-align: center; color: #1E88E5; margin-bottom: 20px; }
+    .tabs { display: flex; justify-content: space-between; margin-bottom: 20px; }
+    .tab {
+      flex: 1; text-align: center; padding: 10px; cursor: pointer;
+      border-bottom: 3px solid transparent; font-weight: 600;
+    }
+    .tab.active { border-color: #1E88E5; color: #1E88E5; }
+    form { display: none; }
+    form.active { display: block; }
+    select, input {
+      width: 100%; padding: 12px; margin: 8px 0;
+      border: 1px solid #ccc; border-radius: 10px; font-size: 14px;
+    }
+    select:focus, input:focus { border-color: #1E88E5; }
+    .btn {
+      width: 100%; padding: 12px; background: #1E88E5; color: #fff;
+      border: none; border-radius: 10px; font-size: 16px;
+      margin-top: 10px; cursor: pointer; transition: 0.3s;
+    }
+    .btn:hover { background: #1565C0; }
+    .note { text-align: center; margin-top: 15px; font-size: 13px; color: #555; }
+    @media(max-width: 500px) { .container { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Healthcare Portal</h2>
+    <div class="tabs">
+      <div class="tab active" id="loginTab">Login</div>
+      <div class="tab" id="registerTab">Register</div>
+    </div>
+
+    <form id="loginForm" class="active">
+      <select id="loginRole" required>
+        <option value="" disabled selected>Select Role</option>
+        <option value="patient">Patient</option>
+        <option value="doctor">Doctor</option>
+        <option value="admin">Admin</option>
+      </select>
+
+      <select id="patientLanguage" style="display:none; margin-top:10px;">
+        <option value="en" selected>English</option>
+        <option value="pa">Punjabi</option>
+      </select>
+
+      <input type="text" placeholder="Username" id="loginUser" required>
+      <input type="password" placeholder="Password" id="loginPass" required>
+      <button type="button" class="btn" onclick="login()">Login</button>
+    </form>
+
+    <form id="registerForm">
+      <select id="registerRole" disabled>
+        <option value="patient" selected>Patient</option>
+      </select>
+      <input type="text" placeholder="Full Name" id="regName" required>
+      <input type="text" placeholder="Username" id="regUser" required>
+      <input type="email" placeholder="Email" id="regEmail" required>
+      <input type="password" placeholder="Password" id="regPass" required>
+      <input type="password" placeholder="Confirm Password" id="regConfirm" required>
+      <button type="button" class="btn" onclick="register()">Register</button>
+      <p class="note">* Registration is available only for Patients</p>
+    </form>
+  </div>
+
+  <script>
+    const loginTab = document.getElementById("loginTab");
+    const registerTab = document.getElementById("registerTab");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const loginRole = document.getElementById("loginRole");
+    const patientLanguage = document.getElementById("patientLanguage");
+
+   
+    loginTab.onclick = () => {
+      loginTab.classList.add("active");
+      registerTab.classList.remove("active");
+      loginForm.classList.add("active");
+      registerForm.classList.remove("active");
+    };
+    registerTab.onclick = () => {
+      registerTab.classList.add("active");
+      loginTab.classList.remove("active");
+      registerForm.classList.add("active");
+      loginForm.classList.remove("active");
+    };
+
+    loginRole.addEventListener("change", () => {
+      if(loginRole.value === "patient") {
+        patientLanguage.style.display = "block";
+      } else {
+        patientLanguage.style.display = "none";
+      }
+    });
+
+    function register() {
+      const pass = document.getElementById("regPass").value;
+      const confirm = document.getElementById("regConfirm").value;
+      if (pass !== confirm) {
+        alert("Passwords do not match!");
+        return;
+      }
+    
+      registerTab.classList.remove("active");
+      loginTab.classList.add("active");
+      registerForm.classList.remove("active");
+      loginForm.classList.add("active");
+    }
+
+    function login() {
+      const role = loginRole.value;
+      if (!role) return;
+
+      if(role === "patient"){
+        const lang = patientLanguage.value; 
+        localStorage.setItem("patientLang", lang); 
+        window.location.href = "patient.html";
+      } else if (role === "doctor") {
+        window.location.href = "doctor.html";
+      } else if (role === "admin") {
+        window.location.href = "admin.html";
+      }
+    }
+  </script>
+</body>
+</html>
+ -->
+
+
+
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healthcare Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #1E88E5, #43A047);
+      padding: 20px;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 420px;
+    }
+    h2 { text-align: center; color: #1E88E5; margin-bottom: 20px; }
+    .tabs { display: flex; justify-content: space-between; margin-bottom: 20px; }
+    .tab {
+      flex: 1; text-align: center; padding: 10px; cursor: pointer;
+      border-bottom: 3px solid transparent; font-weight: 600;
+    }
+    .tab.active { border-color: #1E88E5; color: #1E88E5; }
+    form { display: none; }
+    form.active { display: block; }
+    select, input {
+      width: 100%; padding: 12px; margin: 8px 0;
+      border: 1px solid #ccc; border-radius: 10px; font-size: 14px;
+    }
+    select:focus, input:focus { border-color: #1E88E5; }
+    .btn {
+      width: 100%; padding: 12px; background: #1E88E5; color: #fff;
+      border: none; border-radius: 10px; font-size: 16px;
+      margin-top: 10px; cursor: pointer; transition: 0.3s;
+    }
+    .btn:hover { background: #1565C0; }
+    .note { text-align: center; margin-top: 15px; font-size: 13px; color: #555; }
+    @media(max-width: 500px) { .container { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Healthcare Portal</h2>
+    <div class="tabs">
+      <div class="tab active" id="loginTab">Login</div>
+      <div class="tab" id="registerTab">Register</div>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm" class="active">
+      <select id="loginRole" required>
+        <option value="" disabled selected>Select Role</option>
+        <option value="patient">Patient</option>
+        <option value="doctor">Doctor</option>
+        <option value="admin">Admin</option>
+      </select>
+
+      <!-- Language selection dropdown for patients -->
+      <select id="patientLanguage" style="display:none; margin-top:10px;">
+        <option value="en" selected>English</option>
+        <option value="pa">Punjabi</option>
+      </select>
+
+      <input type="text" placeholder="Username" id="loginUser" required>
+      <input type="password" placeholder="Password" id="loginPass" required>
+      <button type="button" class="btn" onclick="login()">Login</button>
+    </form>
+
+    <!-- Register Form (Patients only) -->
+    <form id="registerForm">
+      <select id="registerRole" disabled>
+        <option value="patient" selected>Patient</option>
+      </select>
+      <input type="text" placeholder="Full Name" id="regName" required>
+      <input type="text" placeholder="Username" id="regUser" required>
+      <input type="email" placeholder="Email" id="regEmail" required>
+      <input type="password" placeholder="Password" id="regPass" required>
+      <input type="password" placeholder="Confirm Password" id="regConfirm" required>
+      <button type="button" class="btn" onclick="register()">Register</button>
+      <p class="note">* Registration is available only for Patients</p>
+    </form>
+  </div>
+
+  <script>
+    const loginTab = document.getElementById("loginTab");
+    const registerTab = document.getElementById("registerTab");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const loginRole = document.getElementById("loginRole");
+    const patientLanguage = document.getElementById("patientLanguage");
+
+    // Switch tabs
+    loginTab.onclick = () => {
+      loginTab.classList.add("active");
+      registerTab.classList.remove("active");
+      loginForm.classList.add("active");
+      registerForm.classList.remove("active");
+    };
+    registerTab.onclick = () => {
+      registerTab.classList.add("active");
+      loginTab.classList.remove("active");
+      registerForm.classList.add("active");
+      loginForm.classList.remove("active");
+    };
+
+    // Show language dropdown only for patients
+    loginRole.addEventListener("change", () => {
+      if(loginRole.value === "patient") {
+        patientLanguage.style.display = "block";
+      } else {
+        patientLanguage.style.display = "none";
+      }
+    });
+
+    // Registration -> back to login
+    function register() {
+      const pass = document.getElementById("regPass").value;
+      const confirm = document.getElementById("regConfirm").value;
+      if (pass !== confirm) {
+        alert("Passwords do not match!");
+        return;
+      }
+      // Switch back to login form
+      registerTab.classList.remove("active");
+      loginTab.classList.add("active");
+      registerForm.classList.remove("active");
+      loginForm.classList.add("active");
+    }
+
+    // Login -> Redirect to dashboards based on role & language
+    function login() {
+      const role = loginRole.value;
+      if (!role) return;
+
+      if(role === "patient"){
+        const lang = patientLanguage.value; // get selected language
+        localStorage.setItem("patientLang", lang); // store for dashboard
+        if(lang === "pa"){
+          window.location.href = "patientpunjabi.html"; // Punjabi page
+        } else {
+          window.location.href = "patient.html"; // English page
+        }
+      } else if (role === "doctor") {
+        window.location.href = "doctor.html";
+      } else if (role === "admin") {
+        window.location.href = "admin.html";
+      }
+    }
+  </script>
+</body>
+</html>
+

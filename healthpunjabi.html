@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ਮਰੀਜ਼ ਦੇ ਸਿਹਤ ਰਿਕਾਰਡ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: #f5f8fa;
+    }
+    header {
+      background: #1E88E5;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .records-container {
+      flex: 1;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .record-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .record-card h3 { margin-bottom: 8px; color: #1E88E5; }
+    .status {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    .completed { background: #C8E6C9; color: #2E7D32; }
+    .pending { background: #FFE082; color: #EF6C00; }
+    .actions { margin-top: 10px; }
+    .btn {
+      padding: 8px 14px;
+      margin-right: 8px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .view-btn { background: #1E88E5; color: #fff; }
+    .download-btn { background: #43A047; color: #fff; }
+    .btn:hover { opacity: 0.9; }
+    footer {
+      background: #1E88E5;
+      color: #fff;
+      text-align: center;
+      padding: 12px;
+      margin-top: auto;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    .modal-content h2 { color: #1E88E5; margin-bottom: 10px; }
+    .modal-content p { margin: 6px 0; font-size: 14px; }
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 22px;
+      cursor: pointer;
+      color: #555;
+    }
+    .close:hover { color: #000; }
+
+    /* Onboarding Overlay */
+    #onboardOverlay {
+      position: fixed;
+      top:0; left:0; right:0; bottom:0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1100;
+    }
+    #tooltip {
+      background: #fff;
+      padding: 15px 20px;
+      border-radius: 12px;
+      max-width: 300px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    #tooltipHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    #closeBtn {
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 18px;
+      color: #333;
+    }
+    #closeBtn:hover { color: red; }
+    #tooltip button {
+      margin-top: 10px;
+      padding: 6px 12px;
+      border: none;
+      background: #1E88E5;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>ਮੇਰੇ ਸਿਹਤ ਰਿਕਾਰਡ</header>
+
+<div class="records-container">
+  <div class="record-card">
+    <h3>ਜਨਰਲ ਚੈੱਕਅੱਪ</h3>
+    <span class="status completed">ਮੁਕੰਮਲ</span>
+    <p>ਮਿਤੀ: 05 ਸਤੰਬਰ 2025</p>
+    <div class="actions">
+      <button class="btn view-btn" onclick="openModal('ਜਨਰਲ ਚੈੱਕਅੱਪ')">ਵੇਖੋ</button>
+      <button class="btn download-btn" onclick="downloadRecord('ਜਨਰਲ ਚੈੱਕਅੱਪ')">ਡਾਊਨਲੋਡ</button>
+    </div>
+  </div>
+
+  <div class="record-card">
+    <h3>ਬਲੱਡ ਟੈਸਟ</h3>
+    <span class="status completed">ਮੁਕੰਮਲ</span>
+    <p>ਮਿਤੀ: 20 ਅਗਸਤ 2025</p>
+    <div class="actions">
+      <button class="btn view-btn" onclick="openModal('ਬਲੱਡ ਟੈਸਟ')">ਵੇਖੋ</button>
+      <button class="btn download-btn" onclick="downloadRecord('ਬਲੱਡ ਟੈਸਟ')">ਡਾਊਨਲੋਡ</button>
+    </div>
+  </div>
+
+  <div class="record-card">
+    <h3>ਐਕਸ-ਰੇ ਰਿਪੋਰਟ</h3>
+    <span class="status pending">ਬਕਾਇਆ</span>
+    <p>ਮਿਤੀ: 15 ਸਤੰਬਰ 2025</p>
+    <div class="actions">
+      <button class="btn view-btn" onclick="openModal('ਐਕਸ-ਰੇ ਰਿਪੋਰਟ')">ਵੇਖੋ</button>
+      <button class="btn download-btn" onclick="downloadRecord('ਐਕਸ-ਰੇ ਰਿਪੋਰਟ')">ਡਾਊਨਲੋਡ</button>
+    </div>
+  </div>
+
+  <div class="record-card">
+    <h3>ਪ੍ਰਿਸਕ੍ਰਿਪਸ਼ਨ ਫੋਲੋ-ਅੱਪ</h3>
+    <span class="status completed">ਮੁਕੰਮਲ</span>
+    <p>ਮਿਤੀ: 02 ਸਤੰਬਰ 2025</p>
+    <div class="actions">
+      <button class="btn view-btn" onclick="openModal('ਪ੍ਰਿਸਕ੍ਰਿਪਸ਼ਨ ਫੋਲੋ-ਅੱਪ')">ਵੇਖੋ</button>
+      <button class="btn download-btn" onclick="downloadRecord('ਪ੍ਰਿਸਕ੍ਰਿਪਸ਼ਨ ਫੋਲੋ-ਅੱਪ')">ਡਾਊਨਲੋਡ</button>
+    </div>
+  </div>
+
+  <div class="record-card">
+    <h3>ਆਖਾਂ ਦੀ ਜਾਂਚ</h3>
+    <span class="status completed">ਮੁਕੰਮਲ</span>
+    <p>ਮਿਤੀ: 10 ਜੁਲਾਈ 2025</p>
+    <div class="actions">
+      <button class="btn view-btn" onclick="openModal('ਆਖਾਂ ਦੀ ਜਾਂਚ')">ਵੇਖੋ</button>
+      <button class="btn download-btn" onclick="downloadRecord('ਆਖਾਂ ਦੀ ਜਾਂਚ')">ਡਾਊਨਲੋਡ</button>
+    </div>
+  </div>
+</div>
+
+<footer>© 2025 ਹੈਲਥਕੇਅਰ ਪੋਰਟਲ</footer>
+
+<!-- Modal -->
+<div class="modal" id="recordModal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2 id="recordTitle">ਰਿਕਾਰਡ ਵੇਰਵੇ</h2>
+    <p><strong>ਡਾਕਟਰ:</strong> ਡਾ. ਜੋਹਨ ਸਮਿੱਥ</p>
+    <p><strong>ਮਿਤੀ:</strong> 05 ਸਤੰਬਰ 2025</p>
+    <p><strong>ਡਾਇਗਨੋਸਿਸ:</strong> ਰੁਟੀਨ ਸਿਹਤ ਜਾਂਚ, ਬਲੱਡ ਪ੍ਰੈਸ਼ਰ ਸਧਾਰਨ।</p>
+    <p><strong>ਪ੍ਰਿਸਕ੍ਰਿਪਸ਼ਨ:</strong> ਮਲਟੀਵਿਟਾਮਿਨ, ਸਿਹਤਮੰਦ ਆਹਾਰ, ਰੋਜ਼ਾਨਾ ਵਰਕਆਉਟ।</p>
+    <p><strong>ਅਗਲੀ ਵਿਜ਼ਿਟ:</strong> 6 ਮਹੀਨੇ ਬਾਅਦ।</p>
+  </div>
+</div>
+
+<!-- Onboarding Overlay -->
+<div id="onboardOverlay">
+  <div id="tooltip">
+    <div id="tooltipHeader">
+      <span>ਹਦਾਇਤਾਂ</span>
+      <span id="closeBtn">✖</span>
+    </div>
+    <div id="tooltipText">ਵੇਖੋ ਬਟਨ ਤੇ ਕਲਿੱਕ ਕਰੋ ਰਿਕਾਰਡ ਵੇਖਣ ਲਈ ਜਾਂ ਡਾਊਨਲੋਡ ਬਟਨ ਤੇ ਰਿਕਾਰਡ ਸੇਵ ਕਰਨ ਲਈ।</div>
+    <button id="nextBtn">ਅੱਗੇ</button>
+  </div>
+</div>
+
+<script>
+  // Modal functions
+  function openModal(recordName) {
+    document.getElementById("recordTitle").innerText = recordName + " - ਵੇਰਵੇ";
+    document.getElementById("recordModal").style.display = "flex";
+  }
+  function closeModal() {
+    document.getElementById("recordModal").style.display = "none";
+  }
+  function downloadRecord(recordName) {
+    const blob = new Blob([recordName + " ਰਿਪੋਰਟ\n\nਡਾਕਟਰ: ਡਾ. ਜੋਹਨ ਸਮਿੱਥ\nਡਾਇਗਨੋਸਿਸ: ਨਮੂਨਾ ਵੇਰਵੇ..."], { type: "text/plain" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = recordName + ".txt";
+    link.click();
+  }
+
+  // Onboarding functions
+  const overlay = document.getElementById('onboardOverlay');
+  const closeBtn = document.getElementById('closeBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  window.addEventListener('load', () => overlay.style.display = 'flex');
+  closeBtn.addEventListener('click', () => overlay.style.display = 'none');
+  nextBtn.addEventListener('click', () => overlay.style.display = 'none'); // Single step
+</script>
+
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor Slots</title>
+<style>
+  body { margin:0; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#f0f8ff; color:#333; min-height:100vh; display:flex; flex-direction:column;}
+  
+  nav {
+    background:#1E88E5; padding:12px 40px; display:flex; justify-content:space-between; align-items:center; color:#fff; font-weight:600; width:100%; box-sizing:border-box;
+  }
+  nav a { color:#fff; text-decoration:none; margin-left:20px; }
+  nav div.links { display:flex; }
+
+  main { flex:1; max-width:900px; margin:30px auto; padding:0 20px; }
+  h1 { text-align:center; margin-bottom:30px; color:#0288d1; }
+
+  .doctor-list { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+  .doctor-card { background:white; border-radius:12px; text-align:center; padding:20px; box-shadow:0 4px 12px rgba(0,0,0,0.1); cursor:pointer; transition:0.2s; }
+  .doctor-card:hover { transform:translateY(-5px); box-shadow:0 6px 15px rgba(0,0,0,0.15); }
+  .doctor-card img { width:80px; height:80px; object-fit:contain; margin-bottom:10px; }
+
+  #slotsSection { display:none; margin-top:30px; background:white; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+  #slotsSection h3 { margin-top:0; color:#0288d1; margin-bottom:15px; }
+  #slotDate { padding:10px; border-radius:8px; border:1px solid #ccc; font-size:14px; width:200px; }
+  .slot { display:inline-block; margin:5px; padding:10px 15px; background:#C8E6C9; border-radius:8px; cursor:pointer; }
+  .booked { background:#FFCDD2; cursor:not-allowed; }
+
+  footer { background:#0288d1; color:white; text-align:center; padding:12px; margin-top:30px; }
+
+  @media(max-width:600px){ .doctor-list{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<nav>
+  <div>🏥 Doctor Dashboard</div>
+  <div class="links">
+    <a href="doctor_dashboard.html">Home</a>
+    <a href="today_appointments.html">Today Appointments</a>
+    <a href="patient_records.html">Patient Records</a>
+    <a href="slots.html">Slots</a>
+    <a href="login.html">Logout</a>
+  </div>
+</nav>
+
+<main>
+  <h1>Manage Your Slots</h1>
+
+  <div class="doctor-list">
+    <div class="doctor-card" onclick="selectDoctor('Dr. Singh')">
+      <img src="#" alt="Dr Singh">
+      <h3>Dr. Singh</h3>
+      <p>Cardiologist</p>
+      <p>Working Hours: 09:00-17:00</p>
+    </div>
+    <div class="doctor-card" onclick="selectDoctor('Dr. Kaur')">
+      <img src="#" alt="Dr Kaur">
+      <h3>Dr. Kaur</h3>
+      <p>Pediatrician</p>
+      <p>Working Hours: 10:00-16:00</p>
+    </div>
+    <div class="doctor-card" onclick="selectDoctor('Dr. Sharma')">
+      <img src="#" alt="Dr Sharma">
+      <h3>Dr. Sharma</h3>
+      <p>General Physician</p>
+      <p>Working Hours: 11:00-18:00</p>
+    </div>
+  </div>
+
+  <div id="slotsSection">
+    <h3 id="doctorName"></h3>
+    <label for="slotDate">Select Date:</label>
+    <input type="date" id="slotDate" required>
+    <div id="slotsContainer" style="margin-top:15px;"></div>
+  </div>
+
+</main>
+
+<footer>
+  © 2025 Rural Health Connect | Doctor Portal
+</footer>
+
+<script>
+const doctorsSlots = {
+  "Dr. Singh": ["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00"],
+  "Dr. Kaur": ["10:00","11:00","12:00","13:00","14:00","15:00"],
+  "Dr. Sharma": ["11:00","12:00","13:00","14:00","15:00","16:00","17:00"]
+};
+let selectedDoctor = "";
+
+function selectDoctor(name){
+  selectedDoctor = name;
+  document.getElementById('doctorName').innerText = `Slots for ${name}`;
+  document.getElementById('slotsSection').style.display = 'block';
+  document.getElementById('slotsContainer').innerHTML = "";
+}
+document.getElementById('slotDate').addEventListener('change', () => {
+  const container = document.getElementById('slotsContainer');
+  container.innerHTML = "";
+  const date = document.getElementById('slotDate').value;
+  if(!date) return;
+  const slots = doctorsSlots[selectedDoctor];
+  slots.forEach(time => {
+    const slotDiv = document.createElement('div');
+    slotDiv.className = 'slot';
+    slotDiv.innerText = time;
+    container.appendChild(slotDiv);
+  });
+});
+</script>
+
+</body>
+</html> -->
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor Slots</title>
+<style>
+  body { margin:0; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#f0f8ff; color:#333; min-height:100vh; display:flex; flex-direction:column;}
+  
+  nav {
+    background:#1E88E5; padding:15px 40px; display:flex; justify-content:space-between; align-items:center; color:#fff; font-weight:600; width:100%; box-sizing:border-box;
+    flex-wrap:wrap;
+  }
+  nav a { color:#fff; text-decoration:none; margin-left:20px; }
+  nav div.links { display:flex; flex-wrap:wrap; }
+
+  main { flex:1; max-width:900px; margin:30px auto; padding:0 20px; }
+  h1 { text-align:center; margin-bottom:30px; color:#0288d1; }
+
+  .doctor-list { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+  .doctor-card { background:white; border-radius:12px; text-align:center; padding:20px; box-shadow:0 4px 12px rgba(0,0,0,0.1); cursor:pointer; transition:0.2s; }
+  .doctor-card:hover { transform:translateY(-5px); box-shadow:0 6px 15px rgba(0,0,0,0.15); }
+  .doctor-card img { width:80px; height:80px; object-fit:contain; margin-bottom:10px; }
+
+  #slotsSection { display:none; margin-top:30px; background:white; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+  #slotsSection h3 { margin-top:0; color:#0288d1; margin-bottom:15px; }
+  #slotDate { padding:10px; border-radius:8px; border:1px solid #ccc; font-size:14px; width:200px; max-width:100%; }
+  .slot { display:inline-block; margin:5px; padding:10px 15px; background:#C8E6C9; border-radius:8px; cursor:pointer; word-wrap:break-word; }
+  .booked { background:#FFCDD2; cursor:not-allowed; }
+
+  footer { background:#0288d1; color:white; text-align:center; padding:12px; margin-top:30px; }
+
+  /* ✅ Responsiveness */
+  @media(max-width:900px){
+    .doctor-list{ grid-template-columns:1fr; }
+    main { padding:0 15px; }
+  }
+
+  @media(max-width:600px){
+    nav { flex-direction:column; align-items:flex-start; }
+    nav .links { margin-top:10px; flex-wrap:wrap; }
+    nav a { margin:5px 10px 0 0; }
+  }
+
+  @media(max-width:400px){
+    h1 { font-size:1.2em; }
+    .doctor-card { padding:15px; }
+    .slot { display:block; width:100%; text-align:center; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div>🏥 Doctor Dashboard</div>
+  <div class="links">
+    <a href="doctor.html">Home</a>
+    <a href="appointment.html">Today Appointments</a>
+    <a href="patientrecord.html">Patient Records</a>
+    <a href="slots.html">manage Slots</a>
+    <a href="login.html">Logout</a>
+  </div>
+</nav>
+
+<main>
+  <h1>Manage Your Slots</h1>
+
+  <div class="doctor-list">
+    <div class="doctor-card" onclick="selectDoctor('Dr. Singh')">
+      <img src="#" alt="Dr Singh">
+      <h3>Dr. Singh</h3>
+      <p>Cardiologist</p>
+      <p>Working Hours: 09:00-17:00</p>
+    </div>
+    <div class="doctor-card" onclick="selectDoctor('Dr. Kaur')">
+      <img src="#" alt="Dr Kaur">
+      <h3>Dr. Kaur</h3>
+      <p>Pediatrician</p>
+      <p>Working Hours: 10:00-16:00</p>
+    </div>
+    <div class="doctor-card" onclick="selectDoctor('Dr. Sharma')">
+      <img src="#" alt="Dr Sharma">
+      <h3>Dr. Sharma</h3>
+      <p>General Physician</p>
+      <p>Working Hours: 11:00-18:00</p>
+    </div>
+  </div>
+
+  <div id="slotsSection">
+    <h3 id="doctorName"></h3>
+    <label for="slotDate">Select Date:</label>
+    <input type="date" id="slotDate" required>
+    <div id="slotsContainer" style="margin-top:15px;"></div>
+  </div>
+
+</main>
+
+<footer>
+  © 2025 Rural Health Connect | Doctor Portal
+</footer>
+
+<script>
+const doctorsSlots = {
+  "Dr. Singh": ["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00"],
+  "Dr. Kaur": ["10:00","11:00","12:00","13:00","14:00","15:00"],
+  "Dr. Sharma": ["11:00","12:00","13:00","14:00","15:00","16:00","17:00"]
+};
+let selectedDoctor = "";
+
+function selectDoctor(name){
+  selectedDoctor = name;
+  document.getElementById('doctorName').innerText = `Slots for ${name}`;
+  document.getElementById('slotsSection').style.display = 'block';
+  document.getElementById('slotsContainer').innerHTML = "";
+}
+document.getElementById('slotDate').addEventListener('change', () => {
+  const container = document.getElementById('slotsContainer');
+  container.innerHTML = "";
+  const date = document.getElementById('slotDate').value;
+  if(!date) return;
+  const slots = doctorsSlots[selectedDoctor];
+  slots.forEach(time => {
+    const slotDiv = document.createElement('div');
+    slotDiv.className = 'slot';
+    slotDiv.innerText = time;
+    container.appendChild(slotDiv);
+  });
+});
+</script>
+
+</body>
+</html>
+

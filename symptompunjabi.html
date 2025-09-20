@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ਲੱਛਣ ਚੈੱਕਰ</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+body { display:flex; flex-direction:column; min-height:100vh; background:#f5f8fa; }
+header { background:#1E88E5; color:#fff; text-align:center; padding:15px; font-size:20px; font-weight:600; }
+.container { flex:1; padding:20px; display:flex; flex-direction:column; gap:20px; }
+.card { background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+.search-section input { width:100%; padding:12px; border-radius:10px; border:1px solid #ccc; font-size:14px; }
+.suggestions { background:#fff; border:1px solid #ccc; border-radius:8px; margin-top:5px; max-height:150px; overflow-y:auto; }
+.suggestions div { padding:8px 12px; cursor:pointer; transition:0.2s; }
+.suggestions div:hover { background:#e0e0e0; }
+.check-btn { margin-top:15px; padding:10px 15px; border:none; border-radius:10px; background:#1E88E5; color:#fff; cursor:pointer; transition:0.3s; }
+.check-btn:hover { background:#1565C0; }
+.result-card { background:#fff; border-radius:12px; padding:20px; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+.result-card h4 { color:#1E88E5; margin-bottom:8px; }
+.result-card p { font-size:14px; margin-bottom:6px; }
+footer { background:#1E88E5; color:#fff; text-align:center; padding:12px; margin-top:auto; }
+</style>
+</head>
+<body>
+
+<header>ਲੱਛਣ ਚੈੱਕਰ</header>
+
+<div class="container">
+
+  <div class="card search-section">
+    <input type="text" id="searchInput" placeholder="ਆਪਣੇ ਲੱਛਣ ਕਾਮਾ ਨਾਲ ਵੱਖ-ਵੱਖ ਟਾਈਪ ਕਰੋ...">
+    <div class="suggestions" id="suggestions"></div>
+    <button class="check-btn" onclick="checkDisease()">ਚੈੱਕ ਕਰੋ</button>
+  </div>
+
+  <div id="resultArea"></div>
+
+</div>
+
+<footer>© 2025 ਹੈਲਥਕੇਅਰ ਪੋਰਟਲ</footer>
+
+<script>
+// Symptom-disease mapping (each disease has a set of symptoms)
+const diseaseDB = [
+  {
+    name: "ਸਧਾਰਣ ਜ਼ੁਕਾਮ",
+    symptoms: ["ਬੁਖਾਰ", "ਖੰਘ", "ਗਲੇ ਵਿੱਚ ਦਰਦ", "ਛਿੱਕਾਂ", "ਨੱਕ ਵਹਿਣਾ"],
+    precautions: "ਆਰਾਮ ਕਰੋ, ਪਾਣੀ ਪੀਓ, ਠੰਡ ਤੋਂ ਬਚੋ।"
+  },
+  {
+    name: "ਫਲੂ",
+    symptoms: ["ਬੁਖਾਰ", "ਖੰਘ", "ਸਰੀਰ ਦਰਦ", "ਠੰਢ ਲੱਗਣਾ", "ਥਕਾਵਟ", "ਸਿਰ ਦਰਦ"],
+    precautions: "ਆਰਾਮ ਕਰੋ, ਪਾਣੀ ਪੀਓ, ਜ਼ਿਆਦਾ ਗੰਭੀਰ ਹੋਣ 'ਤੇ ਡਾਕਟਰ ਨੂੰ ਮਿਲੋ।"
+  },
+  {
+    name: "ਭੁੱਖ/ਖਾਣੇ ਤੋਂ ਬਿਮਾਰੀ",
+    symptoms: ["ਉਲਟੀ", "ਦਸਤ", "ਮਤਲੀ", "ਪੇਟ ਦਰਦ", "ਬੁਖਾਰ"],
+    precautions: "ORS ਪੀਓ, ਥੋੜ੍ਹਾ ਖਾਓ, ਜ਼ਿਆਦਾ ਗੰਭੀਰ ਹੋਣ 'ਤੇ ਡਾਕਟਰ ਨੂੰ ਮਿਲੋ।"
+  },
+  {
+    name: "ਮਾਈਗਰੇਨ",
+    symptoms: ["ਸਿਰ ਦਰਦ", "ਮਤਲੀ", "ਰੋਸ਼ਨੀ ਦਾ ਸੰਵੇਦਨਸ਼ੀਲਤਾ", "ਥਕਾਵਟ"],
+    precautions: "ਚੁੱਪ ਵਾਲੇ ਕਮਰੇ ਵਿੱਚ ਆਰਾਮ ਕਰੋ, ਸਕ੍ਰੀਨ ਤੋਂ ਦੂਰ ਰਹੋ, ਜ਼ਿਆਦਾ ਆਵਾਰਾਂ ਹੋਣ 'ਤੇ ਡਾਕਟਰ ਨੂੰ ਮਿਲੋ।"
+  },
+  {
+    name: "ਗੈਸਟਰਾਈਟਿਸ",
+    symptoms: ["ਪੇਟ ਦਰਦ", "ਮਤਲੀ", "ਉਲਟੀ", "ਭੁੱਖ ਨਾ ਲੱਗਣਾ"],
+    precautions: "ਹਲਕਾ ਖਾਣਾ ਖਾਓ, ਮਸਾਲੇਦਾਰ ਖਾਣੇ ਤੋਂ ਬਚੋ, ਲੰਬੇ ਸਮੇਂ ਰਹਿਣ 'ਤੇ ਡਾਕਟਰ ਨੂੰ ਮਿਲੋ।"
+  },
+  {
+    name: "ਐਲਰਜੀ",
+    symptoms: ["ਛਿੱਕਾਂ", "ਚਮੜੀ 'ਤੇ ਰੈਸ਼", "ਖੁਜਲੀ", "ਖੰਘ"],
+    precautions: "ਐਲਰਜਨ ਤੋਂ ਬਚੋ, ਡਾਕਟਰ ਦੀ ਸਲਾਹ ਅਨੁਸਾਰ ਦਵਾਈ ਲਵੋ।"
+  }
+];
+
+// Symptom suggestions
+const allSymptoms = [...new Set(diseaseDB.flatMap(d => d.symptoms))];
+
+const searchInput = document.getElementById("searchInput");
+const suggestionsDiv = document.getElementById("suggestions");
+const resultArea = document.getElementById("resultArea");
+
+// Get last typed symptom
+function getLastSymptom(value){
+  let parts = value.split(',');
+  return parts[parts.length-1].trim().toLowerCase();
+}
+
+// Show dynamic suggestions
+searchInput.addEventListener("input", function(){
+  const query = getLastSymptom(this.value);
+  suggestionsDiv.innerHTML = "";
+  if(!query) return;
+
+  allSymptoms.forEach(sym => {
+    if(sym.includes(query)){
+      const div = document.createElement("div");
+      div.textContent = sym;
+      div.onclick = function(){
+        let parts = searchInput.value.split(',');
+        parts[parts.length-1] = sym;
+        searchInput.value = parts.join(', ') + ', ';
+        suggestionsDiv.innerHTML = "";
+      };
+      suggestionsDiv.appendChild(div);
+    }
+  });
+});
+
+// Check disease based on all entered symptoms
+function checkDisease(){
+  const userSymptoms = searchInput.value.split(',').map(s => s.trim().toLowerCase()).filter(s => s);
+  if(userSymptoms.length===0){
+    alert("ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਲੱਛਣ ਦਰਜ ਕਰੋ।");
+    return;
+  }
+
+  let matchedDisease = null;
+
+  // Find disease with maximum matching symptoms
+  let maxMatches = 0;
+  diseaseDB.forEach(d => {
+    const matches = d.symptoms.filter(s => userSymptoms.includes(s)).length;
+    if(matches > maxMatches){
+      maxMatches = matches;
+      matchedDisease = d;
+    }
+  });
+
+  // Display result
+  resultArea.innerHTML = "";
+  const card = document.createElement("div");
+  card.className = "result-card";
+
+  if(matchedDisease && maxMatches>0){
+    card.innerHTML = `<h4>ਬਿਮਾਰੀ: ${matchedDisease.name}</h4>
+                      <p><strong>ਮੇਲ ਖਾਂਦੇ ਲੱਛਣ:</strong> ${userSymptoms.filter(s => matchedDisease.symptoms.includes(s)).join(', ')}</p>
+                      <p><strong>ਸਾਵਧਾਨੀਆਂ:</strong> ${matchedDisease.precautions}</p>`;
+  } else {
+    card.innerHTML = `<h4>ਕੋਈ ਮੇਲ ਖਾਂਦੀ ਬਿਮਾਰੀ ਨਹੀਂ ਮਿਲੀ</h4>
+                      <p>ਸਹੀ ਨਿਧਾਨ ਲਈ ਡਾਕਟਰ ਨੂੰ ਮਿਲੋ।</p>`;
+  }
+
+  resultArea.appendChild(card);
+  searchInput.value = "";
+}
+</script>
+
+</body>
+</html>

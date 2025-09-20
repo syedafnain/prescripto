@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teleconsultation</title>
+  <style>
+    body { margin:0; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#f0f8ff; }
+    header { background:#0288d1; color:white; text-align:center; padding:15px; }
+    header h1{ margin:0; font-size:1.4em; }
+    main{ max-width:900px; margin:30px auto; padding:0 20px; }
+    .doctor-list{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .doctor-card{ background:white; border-radius:12px; text-align:center; padding:20px; box-shadow:0 4px 12px rgba(0,0,0,0.1); cursor:pointer; transition:0.2s; }
+    .doctor-card:hover{ transform:translateY(-5px); box-shadow:0 6px 15px rgba(0,0,0,0.15); }
+    .doctor-card img{ width:80px; height:80px; object-fit:contain; margin-bottom:10px; }
+    #doctorProfile{ display:none; background:white; padding:20px; border-radius:12px; margin-top:30px; box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+    label{ display:block; margin:10px 0 5px; font-weight:600;}
+    input[type="time"]{ width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; font-size:14px;}
+    button{ margin-top:15px; width:100%; padding:12px; background:#43a047; color:white; border:none; border-radius:8px; cursor:pointer; font-size:16px;}
+    button:hover{ background:#2e7d32;}
+    footer{ background:#0288d1; color:white; text-align:center; padding:12px; margin-top:30px; }
+    @media(max-width:800px){ .doctor-list{ grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:500px){ .doctor-list{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Book Teleconsultation</h1>
+</header>
+
+<main>
+  <div class="doctor-list">
+    <div class="doctor-card" onclick="showProfile('dr_singh')">
+      <img src="#" alt="Dr Singh">
+      <h3>Dr. Singh</h3>
+      <p>Cardiologist</p>
+      <p>Working Hours: 09:00-17:00</p>
+      <button>View Profile / Book</button>
+    </div>
+    <div class="doctor-card" onclick="showProfile('dr_kaur')">
+      <img src="img3.jpg" alt="Dr Kaur">
+      <h3>Dr. Kaur</h3>
+      <p>Pediatrician</p>
+      <p>Working Hours: 10:00-16:00</p>
+      <button>View Profile / Book</button>
+    </div>
+    <div class="doctor-card" onclick="showProfile('dr_sharma')">
+      <img src="#" alt="Dr Sharma">
+      <h3>Dr. Sharma</h3>
+      <p>General Physician</p>
+      <p>Working Hours: 11:00-18:00</p>
+      <button>View Profile / Book</button>
+    </div>
+    <div class="doctor-card" onclick="showProfile('dr_singh')">
+      <img src="#" alt="Dr Singh">
+      <h3>Dr. Singh</h3>
+      <p>Cardiologist</p>
+      <p>Working Hours: 09:00-17:00</p>
+      <button>View Profile / Book</button>
+    </div>
+    <div class="doctor-card" onclick="showProfile('dr_kaur')">
+      <img src="img3.jpg" alt="Dr Kaur">
+      <h3>Dr. Kaur</h3>
+      <p>Pediatrician</p>
+      <p>Working Hours: 10:00-16:00</p>
+      <button>View Profile / Book</button>
+    </div>
+    <div class="doctor-card" onclick="showProfile('dr_sharma')">
+      <img src="#" alt="Dr Sharma">
+      <h3>Dr. Sharma</h3>
+      <p>General Physician</p>
+      <p>Working Hours: 11:00-18:00</p>
+      <button>View Profile / Book</button>
+    </div>
+  </div>
+
+
+  <div id="doctorProfile">
+  <h3 id="profileName"></h3>
+  <p id="profileSpecialization"></p>
+  <p id="profileHours"></p>
+
+  <label for="date">Select Date</label>
+  <input type="date" id="slotDate" required>
+
+  <label for="slot">Select Time</label>
+  <input type="time" id="slotTime" required>
+
+  <button onclick="bookSlot()">Book Consultation</button>
+</div>
+
+</main>
+
+<footer>
+  © 2025 Rural Health Connect | Patient Portal
+</footer>
+
+<script>
+const doctors = {
+  dr_singh: { 
+    name: "Dr. Singh", spec: "Cardiologist", hours: "09:00-17:00", 
+    unavailable: { "2025-09-20": ["09:00","14:00"], "2025-09-21": ["10:00"] } 
+  },
+  dr_kaur: { 
+    name: "Dr. Kaur", spec: "Pediatrician", hours: "10:00-16:00", 
+    unavailable: { "2025-09-20": ["10:00"], "2025-09-21": ["15:00"] } 
+  },
+  dr_sharma: { 
+    name: "Dr. Sharma", spec: "General Physician", hours: "11:00-18:00", 
+    unavailable: { "2025-09-20": ["11:00"], "2025-09-21": ["16:00"] } 
+  }
+};
+
+let selectedDoctor = "";
+
+function showProfile(id){
+  selectedDoctor = id;
+  const profile = document.getElementById("doctorProfile");
+  profile.style.display = "block";
+  document.getElementById("profileName").innerText = doctors[id].name;
+  document.getElementById("profileSpecialization").innerText = doctors[id].spec;
+  document.getElementById("profileHours").innerText = "Working Hours: " + doctors[id].hours;
+  profile.scrollIntoView({ behavior: "smooth" });
+}
+
+function bookSlot(){
+  const date = document.getElementById("slotDate").value;
+  const time = document.getElementById("slotTime").value;
+  if(!date || !time) return alert("Please select both date and time");
+
+  const unavailableTimes = doctors[selectedDoctor].unavailable[date] || [];
+  if(unavailableTimes.includes(time)){
+    alert(`Sorry, ${doctors[selectedDoctor].name} is not available on ${date} at ${time}`);
+  } else {
+    alert(`Booking confirmed with ${doctors[selectedDoctor].name} on ${date} at ${time}!`);
+    document.getElementById("slotDate").value = "";
+    document.getElementById("slotTime").value = "";
+  }
+}
+
+</script>
+
+</body>
+</html>

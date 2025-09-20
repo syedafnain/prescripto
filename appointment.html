@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Today's Appointments</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background:#f0f8ff; color:#333; display:flex; flex-direction:column; min-height:100vh; }
+
+    /* Navbar */
+    nav {
+      background:#1E88E5; 
+      color:#fff; 
+      display:flex; 
+      justify-content:space-between; 
+      align-items:center; 
+      padding:12px 40px; 
+      font-weight:600;
+    }
+    nav .links a { color:#fff; text-decoration:none; margin-left:20px; }
+    nav .links a:hover { text-decoration:underline; }
+
+    header {
+      background:#0288d1; 
+      color:#fff; 
+      padding:20px; 
+      text-align:center; 
+      box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    }
+    header h1 { margin-bottom:5px; font-size:1.5em; }
+
+    main { flex:1; max-width:900px; margin:30px auto; padding:0 20px; }
+
+    /* Appointment table */
+    table { width:100%; border-collapse:collapse; background:white; border-radius:12px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+    th, td { padding:12px 15px; text-align:left; }
+    th { background:#0288d1; color:white; }
+    tr:nth-child(even) { background:#f2f2f2; }
+    tr:hover { background:#e1f5fe; }
+
+    button { padding:8px 12px; background:#43a047; color:white; border:none; border-radius:6px; cursor:pointer; transition:0.2s; }
+    button:hover { background:#2e7d32; }
+
+    /* Modal */
+    .modal {
+      display:none; 
+      position:fixed; 
+      top:0; left:0; right:0; bottom:0; 
+      background: rgba(0,0,0,0.5); 
+      justify-content:center; 
+      align-items:center;
+      z-index:1000;
+    }
+    .modal-content {
+      background:white; 
+      padding:20px; 
+      border-radius:12px; 
+      max-width:500px; 
+      width:90%;
+      position:relative;
+    }
+    .close-btn {
+      position:absolute; 
+      top:10px; 
+      right:15px; 
+      font-size:20px; 
+      cursor:pointer;
+      color:#333;
+    }
+    .modal-content h3 { margin-bottom:10px; color:#0288d1; }
+    .modal-content p { margin-bottom:8px; }
+
+    footer { background:#1E88E5; color:#fff; text-align:center; padding:12px; font-size:0.9em; }
+
+    /* Responsive */
+    @media(max-width:600px){
+      nav { flex-direction:column; align-items:flex-start; gap:10px; padding:12px 20px; }
+      table, th, td { font-size:14px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div>🏥 Rural Health Connect</div>
+  <div class="links">
+    <a href="doctor.html">Dashboard</a>
+    <a href="appointment.html">Appointments</a>
+    <a href="patientrecord.html">Patients</a>
+    <a href="slots.html">Manage Slots</a>
+    <a href="profile.html">Profile</a>
+    <a href="logout.html">Logout</a>
+  </div>
+</nav>
+
+<header>
+  <h1>Today's Appointments</h1>
+  <span>Doctor: <span id="doctorName">Dr. Kaur</span></span>
+</header>
+
+<main>
+  <table>
+    <thead>
+      <tr>
+        <th>Time</th>
+        <th>Patient Name</th>
+        <th>Age / Gender</th>
+        <th>Reason / Symptoms</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="appointmentList">
+      <!-- Appointments will populate here -->
+    </tbody>
+  </table>
+</main>
+
+<!-- Modal -->
+<div class="modal" id="patientModal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <h3 id="modalName"></h3>
+    <p><strong>Age:</strong> <span id="modalAge"></span></p>
+    <p><strong>Gender:</strong> <span id="modalGender"></span></p>
+    <p><strong>Symptoms:</strong> <span id="modalReason"></span></p>
+    <p><strong>Contact:</strong> <span id="modalContact"></span></p>
+    <p><strong>Medical Notes:</strong> <span id="modalNotes"></span></p>
+  </div>
+</div>
+
+<footer>
+  © 2025 Rural Health Connect | Doctors Portal
+</footer>
+
+<script>
+  const loggedInDoctor = "Dr. Kaur";
+  document.getElementById("doctorName").innerText = loggedInDoctor;
+
+  const appointments = [
+    { time:"09:30", name:"Afnain Syed", age:"28", gender:"F", reason:"Fever & Cough", contact:"9998887770", notes:"Take rest and fluids." },
+    { time:"10:15", name:"Rohit Kumar", age:"35", gender:"M", reason:"Headache", contact:"9988776655", notes:"Check BP, possible migraine." },
+    { time:"11:00", name:"Priya Sharma", age:"22", gender:"F", reason:"Stomach Pain", contact:"9977665544", notes:"Suspected gastritis." },
+    { time:"11:45", name:"Aditya Singh", age:"40", gender:"M", reason:"Back Pain", contact:"9966554433", notes:"Advised physiotherapy." },
+    { time:"12:30", name:"Sneha Verma", age:"30", gender:"F", reason:"Allergy", contact:"9955443322", notes:"Prescribed antihistamines." },
+    { time:"13:15", name:"Karan Mehta", age:"45", gender:"M", reason:"Diabetes Checkup", contact:"9944332211", notes:"HbA1c test required." },
+    { time:"14:00", name:"Anjali Rao", age:"33", gender:"F", reason:"Cold & Fever", contact:"9933221100", notes:"Monitor temperature, prescribed paracetamol." },
+    { time:"14:45", name:"Vikram Desai", age:"29", gender:"M", reason:"Skin Rash", contact:"9922110099", notes:"Suspected dermatitis." },
+    { time:"15:30", name:"Ritu Singh", age:"26", gender:"F", reason:"Migraine", contact:"9911009988", notes:"Prescribed painkillers." },
+    { time:"16:15", name:"Siddharth Gupta", age:"38", gender:"M", reason:"Joint Pain", contact:"9900998877", notes:"Recommended X-ray." }
+  ];
+
+  const tbody = document.getElementById("appointmentList");
+  appointments.forEach(a => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${a.time}</td>
+      <td>${a.name}</td>
+      <td>${a.age} / ${a.gender}</td>
+      <td>${a.reason}</td>
+      <td><button onclick="viewDetails('${a.name}')">View Details</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  function viewDetails(name){
+    const patient = appointments.find(p => p.name === name);
+    if(patient){
+      document.getElementById("modalName").innerText = patient.name;
+      document.getElementById("modalAge").innerText = patient.age;
+      document.getElementById("modalGender").innerText = patient.gender;
+      document.getElementById("modalReason").innerText = patient.reason;
+      document.getElementById("modalContact").innerText = patient.contact;
+      document.getElementById("modalNotes").innerText = patient.notes;
+      document.getElementById("patientModal").style.display = "flex";
+    }
+  }
+
+  function closeModal(){
+    document.getElementById("patientModal").style.display = "none";
+  }
+
+  // Close modal on clicking outside content
+  window.onclick = function(e){
+    if(e.target == document.getElementById("patientModal")){
+      closeModal();
+    }
+  }
+</script>
+
+</body>
+</html>

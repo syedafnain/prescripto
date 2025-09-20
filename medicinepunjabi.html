@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ਦਵਾਈ ਉਪਲਬਧਤਾ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: #f5f8fa;
+    }
+    header {
+      background: #1E88E5;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .container {
+      flex: 1;
+      padding: 20px;
+    }
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .search-bar input, .search-bar select {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      flex: 1;
+      font-size: 14px;
+    }
+    .medicine-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 600px) {
+      .medicine-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .medicine-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .medicine-card h3 { margin-bottom: 8px; color: #1E88E5; }
+    .status {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+    .in-stock { background: #C8E6C9; color: #2E7D32; }
+    .low-stock { background: #FFE082; color: #EF6C00; }
+    .out-stock { background: #FFCDD2; color: #C62828; }
+    footer {
+      background: #1E88E5;
+      color: #fff;
+      text-align: center;
+      padding: 12px;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+<header>ਦਵਾਈ ਉਪਲਬਧਤਾ</header>
+
+<div class="container">
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="ਦਵਾਈ ਖੋਜੋ...">
+    <select id="categoryFilter">
+      <option value="all">ਸਭ ਸ਼੍ਰੇਣੀਆਂ</option>
+      <option value="tablet">ਟੈਬਲੈਟ</option>
+      <option value="syrup">ਸਿਰਪ</option>
+      <option value="injection">ਇੰਜੈਕਸ਼ਨ</option>
+    </select>
+  </div>
+
+  <div class="medicine-list" id="medicineList">
+    <!-- Tablets -->
+    <div class="medicine-card" data-name="ਪੈਰਾਸੈਟਾਮੋਲ" data-category="tablet">
+      <h3>ਪੈਰਾਸੈਟਾਮੋਲ</h3>
+      <p>ਸ਼੍ਰੇਣੀ: ਟੈਬਲੈਟ</p>
+      <span class="status in-stock">ਉਪਲਬਧ (120 ਬਚੀਆਂ)</span>
+    </div>
+
+    <div class="medicine-card" data-name="ਅਮੋਕਸੀਸਿਲਿਨ" data-category="tablet">
+      <h3>ਅਮੋਕਸੀਸਿਲਿਨ</h3>
+      <p>ਸ਼੍ਰੇਣੀ: ਟੈਬਲੈਟ</p>
+      <span class="status low-stock">ਥੋੜ੍ਹੀ ਉਪਲਬਧਤਾ (15 ਬਚੀਆਂ)</span>
+    </div>
+
+    <div class="medicine-card" data-name="ਆਈਬੂਪ੍ਰੋਫੈਨ" data-category="tablet">
+      <h3>ਆਈਬੂਪ੍ਰੋਫੈਨ</h3>
+      <p>ਸ਼੍ਰੇਣੀ: ਟੈਬਲੈਟ</p>
+      <span class="status in-stock">ਉਪਲਬਧ (200 ਬਚੀਆਂ)</span>
+    </div>
+
+    <div class="medicine-card" data-name="ਮੈਟਫਾਰਮਿਨ" data-category="tablet">
+      <h3>ਮੈਟਫਾਰਮਿਨ</h3>
+      <p>ਸ਼੍ਰੇਣੀ: ਟੈਬਲੈਟ</p>
+      <span class="status out-stock">ਅਣਉਪਲਬਧ</span>
+    </div>
+
+    <div class="medicine-card" data-name="ਐਸਪਿਰਿਨ" data-category="tablet">
+      <h3>ਐਸਪਿਰਿਨ</h3>
+      <p>ਸ਼੍ਰੇਣੀ: ਟੈਬਲੈਟ</p>
+      <span class="status in-stock">ਉਪਲਬਧ (300 ਬਚੀਆਂ)</span>
+    </div>
+
+    <!-- Syrups -->
+    <div class="medicine-card" data-name="ਖਾਂਸੀ ਸਿਰਪ" data-category="syrup">
+      <h3>ਖਾਂਸੀ ਸਿਰਪ</h3>
+      <p>ਸ਼੍ਰੇਣੀ: ਸਿਰਪ</p>
+      <span class="status out-stock">ਅਣਉਪਲਬਧ</span>
+    </div>
+
+    <div class="medicine-card" data-name="ਵਿਟਾਮਿਨ ਡੀ ਸਿਰਪ" data-category="syrup">
+      <h3>ਵਿਟਾਮਿਨ ਡੀ ਸਿਰਪ</h3>
+      <p>ਸ਼੍ਰੇਣੀ: ਸਿਰਪ</p>
+      <span class="status low-stock">ਥੋੜ੍ਹੀ ਉਪਲਬਧਤਾ (8 ਬਚੀਆਂ)</span>
+    </div>
+
+    <div class="medicine-card" data-name="ਆਇਰਨ ਸਿਰਪ" data-category="syrup">
+      <h3>ਆਇਰਨ ਸਿਰਪ</h3>
+      <p>ਸ਼੍ਰੇਣੀ: ਸਿਰਪ</p>
+      <span class="status in-stock">ਉਪਲਬਧ (45 ਬਚੀਆਂ)</span>
+    </div>
+
+    <div class="medicine-card" data-name="ਕੈਲਸ਼ੀਅਮ ਸਿਰਪ" data-category="syrup">
+      <h3>ਕੈਲਸ਼ੀਅਮ ਸਿਰਪ</h3>
+      <p>ਸ਼੍ਰੇਣੀ: ਸਿਰਪ</p>
+      <span class="status in-stock">ਉਪਲਬਧ (60 ਬਚੀਆਂ)</span>
+    </div>
+
+    <!-- Injections -->
+    <div class="medicine-card" data-name="ਇਨਸੁਲਿਨ ਇੰਜੈਕਸ਼ਨ" data-category="injection">
+      <h3>ਇਨਸੁਲਿਨ ਇੰਜੈਕਸ਼ਨ</h3>
+      <p>ਸ਼੍ਰੇਣੀ: ਇੰਜੈਕਸ਼ਨ</p>
+      <span class="status in-stock">ਉਪਲਬਧ (50 ਬਚੀਆਂ)</span>
+    </div>
+
+    <div class="medicine-card" data-name="ਵਿਟਾਮਿਨ B12 ਇੰਜੈਕਸ਼ਨ" data-category="injection">
+      <h3>ਵਿਟਾਮਿਨ B12 ਇੰਜੈਕਸ਼ਨ</h3>
+      <p>ਸ਼੍ਰੇਣੀ: ਇੰਜੈਕਸ਼ਨ</p>
+      <span class="status low-stock">ਥੋੜ੍ਹੀ ਉਪਲਬਧਤਾ (12 ਬਚੀਆਂ)</span>
+    </div>
+
+    <div class="medicine-card" data-name="ਟੈਟਨਸ ਇੰਜੈਕਸ਼ਨ" data-category="injection">
+      <h3>ਟੈਟਨਸ ਇੰਜੈਕਸ਼ਨ</h3>
+      <p>ਸ਼੍ਰੇਣੀ: ਇੰਜੈਕਸ਼ਨ</p>
+      <span class="status in-stock">ਉਪਲਬਧ (25 ਬਚੀਆਂ)</span>
+    </div>
+
+    <div class="medicine-card" data-name="ਰੇਬੀਜ਼ ਇੰਜੈਕਸ਼ਨ" data-category="injection">
+      <h3>ਰੇਬੀਜ਼ ਇੰਜੈਕਸ਼ਨ</h3>
+      <p>ਸ਼੍ਰੇਣੀ: ਇੰਜੈਕਸ਼ਨ</p>
+      <span class="status out-stock">ਅਣਉਪਲਬਧ</span>
+    </div>
+  </div>
+</div>
+
+<footer>© 2025 ਹੈਲਥਕੇਅਰ ਪੋਰਟਲ</footer>
+
+<script>
+  const searchInput = document.getElementById("searchInput");
+  const categoryFilter = document.getElementById("categoryFilter");
+  const medicineList = document.getElementById("medicineList").children;
+
+  function filterMedicines() {
+    const searchValue = searchInput.value.toLowerCase();
+    const categoryValue = categoryFilter.value;
+
+    for (let card of medicineList) {
+      const name = card.getAttribute("data-name").toLowerCase();
+      const category = card.getAttribute("data-category");
+
+      if (
+        (name.includes(searchValue)) &&
+        (categoryValue === "all" || category === categoryValue)
+      ) {
+        card.style.display = "block";
+      } else {
+        card.style.display = "none";
+      }
+    }
+  }
+
+  searchInput.addEventListener("input", filterMedicines);
+  categoryFilter.addEventListener("change", filterMedicines);
+</script>
+
+</body>
+</html>
